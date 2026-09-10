@@ -1,25 +1,32 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
+
+Route::get('/login', [LoginController::class, 'create'])
+    ->middleware('guest')
+    ->name('login');
+
+Route::post('/login', [LoginController::class, 'store'])
+    ->middleware('guest')
+    ->name('login.store');
+
+Route::post('/logout', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth'])
+    ->middleware('auth')
     ->name('dashboard');
 
-// Rute /about dengan Closure sederhana menampilkan teks profil toko tanpa Controller
-Route::get('/about', function () {
-    return 'POS Barokah Mart adalah sistem kasir dan manajemen ritel modern yang melayani penjualan kebutuhan sembako, makanan ringan, minuman, dan kebutuhan rumah tangga dengan pelayanan yang cepat, transparan, dan terpercaya. Toko kami beroperasi setiap hari mulai pukul 07.00 sampai 22.00 WIB di Jl. HS. Ronggowaluyo, Telukjambe Timur, Karawang. Untuk informasi kemitraan, pengadaan barang, atau layanan pelanggan, silakan hubungi kami melalui telepon di (0267) 8451234 atau email kontak@barokahmart.id.';
-});
-
-// Peta rute tambahan pengelolaan data supplier mitra toko (khusus role:admin)
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::resource('suppliers', SupplierController::class);
+    Route::resource('users', UserController::class);
+    Route::resource('categories', CategoryController::class);
 });
-
-
