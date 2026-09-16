@@ -26,7 +26,21 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
+// Menu navigasi untuk role admin
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('users', UserController::class);
     Route::resource('categories', CategoryController::class);
+    Route::get('/products', function () {
+        return 'Halaman Master Produk';
+    })->name('products.index');
+    Route::get('/report/sales', function () {
+        return 'Halaman Laporan Penjualan';
+    })->name('report.sales');
+});
+
+// Menu transaksi POS umum
+Route::middleware('auth')->group(function () {
+    Route::get('/pos', function () {
+        return 'Halaman Transaksi Kasir (POS)';
+    })->name('pos.index');
 });
