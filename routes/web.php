@@ -44,3 +44,10 @@ Route::middleware('auth')->group(function () {
         return 'Halaman Transaksi Kasir (POS)';
     })->name('pos.index');
 });
+
+// Menu khusus kasir: Riwayat Transaksi Saya (Soal 2)
+Route::middleware(['auth', 'role:kasir'])->group(function () {
+    Route::get('/pos/history', function () {
+        return view('pos.history');
+    })->name('pos.history');
+});
