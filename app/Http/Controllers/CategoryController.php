@@ -13,7 +13,8 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::latest()->paginate(10);
+        // jumlah produk dihitung lewat withCount untuk tabel kategori
+        $categories = Category::withCount('products')->latest()->paginate(10);
         return view('master-data.category.index', compact('categories'));
     }
 
